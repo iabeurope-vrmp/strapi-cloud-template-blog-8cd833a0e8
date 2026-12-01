@@ -9,6 +9,15 @@
   "options": {
     "draftAndPublish": false
   },
+  "config": {
+    "metadatas": {
+      "revision": {
+        "edit": {
+          "description": "Increase this number to show the introduction again to users who dismissed it. Leave it unchanged for minor wording edits."
+        }
+      }
+    }
+  },
   "pluginOptions": {},
   "attributes": {
     "name": {
@@ -21,6 +30,16 @@
     },
     "content": {
       "type": "richtext"
+    },
+    "revision": {
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "required": true,
+      "column": { "defaultTo": 1 },
+      "conditions": {
+        "visible": { "==": [{ "var": ["name", "compliance_eu_intro"] }, "compliance_eu_intro"] }
+      }
     }
   }
 }

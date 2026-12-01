@@ -590,6 +590,15 @@ export interface ApiHelperTextEuHelperTextEu
       Schema.Attribute.Unique;
     title: Schema.Attribute.String;
     content: Schema.Attribute.RichText;
+    revision: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<1>;
     createdAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
