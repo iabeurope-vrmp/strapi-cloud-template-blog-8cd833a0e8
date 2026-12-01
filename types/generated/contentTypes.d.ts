@@ -641,6 +641,37 @@ export interface ApiMiscMisc extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMoTextMoText extends Struct.CollectionTypeSchema {
+  collectionName: 'mo_texts';
+  info: {
+    displayName: 'MO_texts';
+    pluralName: 'mo-texts';
+    singularName: 'mo-text';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    content: Schema.Attribute.Text & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::mo-text.mo-text'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiTitleCnTitleCn extends Struct.CollectionTypeSchema {
   collectionName: 'title_cns';
   info: {
@@ -1083,6 +1114,7 @@ declare module '@strapi/strapi' {
       'api::helper-text-cn.helper-text-cn': ApiHelperTextCnHelperTextCn;
       'api::helper-text-eu.helper-text-eu': ApiHelperTextEuHelperTextEu;
       'api::misc.misc': ApiMiscMisc;
+      'api::mo-text.mo-text': ApiMoTextMoText;
       'api::title-cn.title-cn': ApiTitleCnTitleCn;
       'api::title-eu.title-eu': ApiTitleEuTitleEu;
       'admin::permission': AdminPermission;
