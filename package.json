@@ -12,9 +12,9 @@
     "strapi": "strapi"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.47.1",
-    "@strapi/plugin-users-permissions": "5.47.1",
-    "@strapi/strapi": "5.47.1",
+    "@strapi/plugin-cloud": "5.64.0",
+    "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/strapi": "5.64.0",
     "better-sqlite3": "12.8.0",
     "fs-extra": "^10.0.0",
     "mime-types": "^2.1.27",
@@ -25,7 +25,7 @@
   },
   "devDependencies": {},
   "engines": {
-    "node": ">=18.0.0 <=20.x.x",
+    "node": "22.x",
     "npm": ">=6.0.0"
   }
 }
